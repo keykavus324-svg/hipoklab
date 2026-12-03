@@ -25,6 +25,7 @@ import { LibraryView } from './components/library/LibraryView';
 import { NOTE_PREFIX } from './components/library/NotebookPanel';
 import { SplitViewReader } from './components/library/SplitViewReader';
 import { Sidebar, ViewKey } from './components/layout/Sidebar';
+import { MobileNav } from './components/layout/MobileNav';
 import { TopBar } from './components/layout/TopBar';
 import {
   ALL_COMMITTEES_LABEL,
@@ -673,7 +674,7 @@ export default function App() {
   /* Render                                                                 */
   /* ---------------------------------------------------------------------- */
   return (
-    <div className="flex h-screen overflow-hidden bg-base text-fg">
+    <div className="flex h-screen overflow-hidden bg-base text-fg" style={{ height: '100dvh' }}>
       {/* Sol navigasyon — sunum modunda gizli */}
       {!presentationMode ? (
         <Sidebar
@@ -727,7 +728,7 @@ export default function App() {
           />
         ) : null}
 
-        <main className="flex-1 overflow-y-auto">
+        <main className="flex-1 overflow-y-auto pb-[70px] md:pb-0">
           {view === 'dashboard' ? (
             <Dashboard
               resources={allResources}
@@ -848,6 +849,18 @@ export default function App() {
           e.target.value = '';
         }}
       />
+
+      {/* Mobil alt navigasyon */}
+      {!presentationMode ? (
+        <MobileNav
+          currentView={view}
+          onViewChange={(v) => {
+            setView(v);
+            setActiveResourceId(null);
+            setActiveCaseId(null);
+          }}
+        />
+      ) : null}
 
       {/* Bildirimler */}
       <ToastStack toasts={toasts} onDismiss={dismissToast} />

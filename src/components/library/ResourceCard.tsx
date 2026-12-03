@@ -46,7 +46,7 @@ export function ResourceCard({ resource, completed, favorite, onOpen, onToggleFa
         className={`absolute right-3.5 top-3.5 z-10 rounded-lg border p-1.5 transition ${
           favorite
             ? 'border-gold/40 bg-gold/15 text-gold'
-            : 'border-line bg-surface2/80 text-faint opacity-0 hover:text-gold group-hover:opacity-100'
+            : 'border-line bg-surface2/80 text-faint hover:text-gold md:opacity-0 md:group-hover:opacity-100'
         }`}
       >
         {favorite ? <BookmarkCheck size={13} /> : <Bookmark size={13} />}

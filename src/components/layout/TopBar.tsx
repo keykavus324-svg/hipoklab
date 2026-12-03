@@ -34,11 +34,11 @@ export function TopBar({
 }: TopBarProps) {
   return (
     <header className="sticky top-0 z-20 border-b border-line bg-base/85 backdrop-blur-xl">
-      <div className="flex h-[62px] items-center gap-3 px-5">
+      <div className="flex h-[62px] items-center gap-2 px-3 sm:gap-3 sm:px-5">
         {/* Sayfa başlığı */}
         <div className="min-w-0 flex-1">
-          <h1 className="truncate text-[15px] font-semibold tracking-tight text-fg">{title}</h1>
-          <p className="truncate text-[11px] text-faint">{subtitle}</p>
+          <h1 className="truncate text-[14px] font-semibold tracking-tight text-fg sm:text-[15px]">{title}</h1>
+          <p className="hidden truncate text-[11px] text-faint sm:block">{subtitle}</p>
         </div>
 
         {/* Aktif Komite Seçici */}
@@ -77,8 +77,8 @@ export function TopBar({
           </kbd>
         </button>
 
-        {/* Yedekle / İçe Aktar */}
-        <div className="flex items-center gap-1">
+        {/* Yedekle / İçe Aktar — mobilde komut paletinde mevcut */}
+        <div className="hidden items-center gap-1 lg:flex">
           <button
             type="button"
             onClick={onExport}

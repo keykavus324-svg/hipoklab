@@ -28,7 +28,8 @@ export function DocumentPanel({
 }: DocumentPanelProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const [activeHeading, setActiveHeading] = useState<string | null>(null);
-  const [tocOpen, setTocOpen] = useState(true);
+  // Geniş ekranda içindekiler açık; mobilde kapalı başlar (açılır liste olarak kullanılır)
+  const [tocOpen, setTocOpen] = useState(() => (typeof window !== 'undefined' ? window.innerWidth >= 1024 : true));
 
   const toc = useMemo(() => deriveToc(resource.blocks), [resource]);
   const fontSize = FONT_SIZES[Math.min(Math.max(fontSizeStep, 0), FONT_SIZES.length - 1)];
@@ -203,7 +204,7 @@ export function DocumentPanel({
       {/* Belge gövdesi */}
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Belge araç çubuğu */}
-        <div className="flex flex-wrap items-center gap-2 border-b border-line bg-surface/60 px-5 py-2.5">
+        <div className="flex flex-wrap items-center gap-2 border-b border-line bg-surface/60 px-3 py-2.5 sm:px-5">
           <button
             type="button"
             onClick={() => setTocOpen((v) => !v)}
@@ -260,10 +261,36 @@ export function DocumentPanel({
           </button>
         </div>
 
+        {/* Mobil İçindekiler — açılır liste */}
+        {tocOpen ? (
+          <nav className="border-b border-line bg-surface/60 px-4 py-3 lg:hidden">
+            <p className="flex items-center gap-1.5 pb-2 text-[10px] font-semibold uppercase tracking-wider text-faint">
+              <ListTree size={11} /> İçindekiler
+            </p>
+            <ul className="grid grid-cols-1 gap-0.5 sm:grid-cols-2">
+              {toc.map((item) => (
+                <li key={item.id}>
+                  <button
+                    type="button"
+                    onClick={() => jumpTo(item.id)}
+                    className={`w-full rounded-md px-2 py-1.5 text-left text-[11px] leading-snug transition ${
+                      activeHeading === item.id
+                        ? 'bg-accent/12 font-semibold text-accent'
+                        : 'text-faint hover:bg-surface2 hover:text-sub'
+                    }`}
+                  >
+                    {item.text}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ) : null}
+
         {/* Kaydırılabilir içerik */}
         <div ref={scrollRef} className="flex-1 overflow-y-auto">
           <div
-            className="doc-body mx-auto max-w-[720px] px-6 py-7"
+            className="doc-body mx-auto max-w-[720px] px-4 py-7 sm:px-6"
             style={{ fontSize: `${fontSize}px` }}
           >
             {/* Başlık bloğu */}

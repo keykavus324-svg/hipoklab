@@ -14,6 +14,7 @@ Kütüphane, Split-View Çalışma Masası, Görsel Atlas, SM-2 flashcard sistem
 - **6 interaktif klinik vaka** (anamnezden tedaviye adım adım karar verme)
 - **56 anatomik/histolojik yapı** (4 SVG diyagram üzerinde incelenebilir)
 - Kişisel çalışma planı: sınav geri sayımı, günlük görevler ve haftalık otomatik plan
+- Tam mobil uyumluluk: alt gezinme çubuğu, sekmeli okuyucu (Belge / Not Defterim), güvenli alan (safe-area) desteği
 
 ## Teknolojiler
 

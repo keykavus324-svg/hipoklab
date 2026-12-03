@@ -41,7 +41,7 @@ const NAV_ITEMS: NavItem[] = [
 export function Sidebar({ currentView, onViewChange, collapsed, onToggleCollapsed }: SidebarProps) {
   return (
     <aside
-      className={`relative z-30 flex h-screen shrink-0 flex-col border-r border-line bg-surface transition-[width] duration-200 ease-out ${
+      className={`relative z-30 hidden h-screen shrink-0 flex-col border-r border-line bg-surface transition-[width] duration-200 ease-out md:flex ${
         collapsed ? 'w-[68px]' : 'w-64'
       }`}
     >

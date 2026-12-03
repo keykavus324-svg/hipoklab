@@ -63,7 +63,7 @@ export function NotebookPanel({ resourceId, resourceTitle, onNotify }: NotebookP
   const wordCount = useMemo(() => note.trim() === '' ? 0 : note.trim().split(/\s+/).length, [note]);
 
   return (
-    <div className="flex w-[340px] shrink-0 flex-col border-l border-line bg-surface xl:w-[380px]">
+    <div className="flex w-full shrink-0 flex-col border-l border-line bg-surface md:w-[340px] xl:w-[380px]">
       {/* Başlık */}
       <div className="flex items-center gap-2 border-b border-line px-4 py-3">
         <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-azure/30 bg-azure/10 text-azure">
