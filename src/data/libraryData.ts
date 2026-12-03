@@ -1821,7 +1821,22 @@ const VITAMINS_ENZYMES: LibraryResource = {
    Kütüphane Koleksiyonu
 --------------------------------------------------------------------------- */
 
+import {
+  ASIT_BAZ,
+  ATEROSKLEROZ,
+  BAG_DOKU,
+  BRAKIAL_PLEKSUS,
+  HUCRE_HASARI,
+  INGUINAL_BOLGE,
+  KAN_HISTOLOJISI,
+  KARBONHIDRAT_METABOLIZMASI,
+  LIPIT_METABOLIZMASI,
+  TUMOR_PATOLOJISI,
+  VITAMINLER,
+} from './libraryNotesExtra';
+
 export const LIBRARY_RESOURCES: LibraryResource[] = [
+  // Çekirdek koleksiyon
   CARDIAC_CYCLE,
   ACTION_POTENTIAL,
   CRANIAL_NERVES,
@@ -1830,12 +1845,25 @@ export const LIBRARY_RESOURCES: LibraryResource[] = [
   INFLAMMATION_REPAIR,
   EPITHELIUM_LAB,
   ENDOCRINE_SPOT,
+  // Ek paket — kapsamlı konu anlatımları
   DIABETES,
   RESPIRATORY,
   ANEMIAS,
   LIVER,
   MUSCULOSKELETAL,
   VITAMINS_ENZYMES,
+  // Ek paket 2 — konu anlatımı genişletmesi
+  BRAKIAL_PLEKSUS,
+  INGUINAL_BOLGE,
+  ASIT_BAZ,
+  KARBONHIDRAT_METABOLIZMASI,
+  LIPIT_METABOLIZMASI,
+  VITAMINLER,
+  BAG_DOKU,
+  KAN_HISTOLOJISI,
+  HUCRE_HASARI,
+  TUMOR_PATOLOJISI,
+  ATEROSKLEROZ,
 ];
 
 export function getAllResources(custom: LibraryResource[]): LibraryResource[] {
